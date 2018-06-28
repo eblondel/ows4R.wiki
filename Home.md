@@ -23,6 +23,7 @@ If you wish to sponsor geometa, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.3 Find a FeatureType by name](#wfs-findfeature)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.4 Get FeatureType description (``DescribeFeatureType``)](#wfs-describefeaturetype)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.5 Get Features (``GetFeature``)](#wfs-getfeature)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.6 Transactions (Insert, Update, Delete) (``Transaction``)](#wfs-transaction)<br/>
 &nbsp;&nbsp;&nbsp;[4.3 Catalogue Service (CSW)](#csw)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Create CSW Client](#csw-client)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 GetCapabilities](#csw-getcapabilities)<br/>
@@ -138,6 +139,12 @@ If you are more familiar with spatial objects managed with the ``sp`` package. Y
 ```R
 sp <- as(sf, "Spatial")
 ```
+
+<a name="wfs-transaction"/>
+
+#### 4.2.6 Transactions (Insert,Update,Delete) (``Transaction``)
+
+NOT YET SUPPORTED!
 
 <a name="csw"/>
 
