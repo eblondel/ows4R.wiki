@@ -26,10 +26,11 @@ If you wish to sponsor geometa, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.6 Transactions (Insert, Update, Delete) (``Transaction``)](#wfs-transaction)<br/>
 &nbsp;&nbsp;&nbsp;[4.3 Catalogue Service (CSW)](#csw)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Create CSW Client](#csw-client)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 GetCapabilities](#csw-getcapabilities)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 GetRecordById](#csw-getrecordbyid)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 GetRecords](#csw-getrecords)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.5 Transactions (Insert, Update, Delete)](#csw-transaction)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 Get Capabilities (``GetCapabilities``)](#csw-getcapabilities)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 Describe a Record (``DescribeRecord``)](#csw-describerecord)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Get a Record (``GetRecordById``)](#csw-getrecordbyid)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.5 Get Records (``GetRecords``)](#csw-getrecords)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.6 Transactions (Insert, Update, Delete) (``Transaction``)](#csw-transaction)<br/>
 [**5. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
@@ -149,6 +150,50 @@ NOT YET SUPPORTED!
 <a name="csw"/>
 
 #### 4.3 R Interface to Catalogue Service (CSW)
+
+<a name="csw-client"/>
+
+#### 4.3.1 Create CSW Client
+
+In order to operate on a Catalogue Service, you need to create an interface in R to this WFS. This is done with the class ``CSWClient``, as follows:
+
+```R
+csw <- CSWClient$new("http://localhost:8080/csw", "2.0.2", logger = "INFO")
+```
+You can define the level of logger: "INFO" to get ows4R logs, "DEBUG" for all internal logs (such as as Curl details).
+It is also possible to define a username and credentials in case operations would require an authentication to use the Catalogue Service.
+
+<a name="csw-getcapabilities"/>
+
+#### 4.3.2 Get Capabilities (``GetCapabilities``)
+
+When create the ``CSWClient``, ``ows4R`` will run a ``GetCapabilities`` request. To access the CSW Capabilities and its sections, you can use the following code:
+
+```R
+caps <- csw$getCapabilities()
+```
+
+<a name="csw-describerecord"/>
+
+#### 4.3.3 Describe a record (``DescribeRecord``)
+
+TBD
+
+<a name="csw-getrecordbyid"/>
+
+#### 4.3.4 Get a record (``GetRecordById``)
+
+TBD
+
+<a name="csw-getrecords"/>
+
+#### 4.3.5 Get records (``GetRecords``)
+
+TBD
+
+<a name="csw-transaction"/>
+
+#### 4.3.6 Transaction - Insert,Update,Delete (``Transaction``)
 
 TBD
 
