@@ -95,7 +95,7 @@ It is also possible to define a username and credentials in case operations woul
 
 <a name="wfs-getcapabilities"/>
 
-#### 4.2.2 Get Capabilities
+#### 4.2.2 Get Capabilities (``GetCapabilities``)
 
 When create the ``WFSClient``, ``ows4R`` will run a ``GetCapabilities`` request. To access the WFS Capabilities and its sections, you can use the following code:
 
@@ -125,7 +125,7 @@ ft$getDescription()
 
 <a name="wfs-getfeature"/>
 
-#### 4.2.5 Get Features
+#### 4.2.5 Get Features(``GetFeature``)
 
 And finally you may want to get the actual features (geospatial data) for the given feature type (which corresponds to the the result of a WFS ``GetFeature`` request). By default, ``ows4R`` follows the OGC Simple Feature Specification. The output of the ``getFeatures()`` function will be an object of class ``sf`` (see package ``sf`` for more details).
 
