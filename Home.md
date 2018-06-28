@@ -79,7 +79,48 @@ install_github("eblondel/ows4R")
 
 #### 4.2 R interface to Web Feature Service (WFS)
 
+<a name="wfs-client"/>
+
+#### 4.2.1 Create WFS Client
+
+In order to operate on a Web Feature Service, you need to create an interface in R to this WFS. This is done with the class ``WFSClient``, as follows:
+
+```R
+wfs <- WFSClient$new("http://localhost:8080/geoserver/wfs", "2.0.0", logger = "INFO")
+```
+
+You can define the level of logger: "INFO" to get ows4R logs, "DEBUG" for all internal logs (such as as Curl details).
+It is also possible to define a username and credentials in case operations would require an authentication to use the Web Feature Service.
+
+<a name="wfs-getcapabilities"/>
+
+#### 4.2.2 Get Capabilities
+
+When create the ``WFSClient``, ``ows4R`` will run a ``GetCapabilities`` request. To access the WFS Capabilities and its sections, you can use the following code:
+
+```R
+caps <- wfs$getCapabilities()
+```
+
+<a name="wfs-getfeature"/>
+
+#### 4.2.3 GetFeature
+
 TBD
+
+```R
+TBD
+```
+
+<a name="wfs-describefeaturetype"/>
+
+#### 4.2.3 DescribeFeatureType
+
+TBD
+
+```R
+TBD
+```
 
 <a name="decoding"/>
 
