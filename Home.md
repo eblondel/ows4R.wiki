@@ -1,0 +1,88 @@
+# ows4R - R Interface to OGC Web-services
+
+``ows4R`` intends to provide an interface in R for using OGC web-services. The services being covered with ``ows4R`` are:
+* ``WFS`` (Web Feature Service) - versions ``1.0.0``,``1.1.1``, ``2.0.0``
+* ``CSW`` (Catalogue Service for the Web) - version ``2.0.2``
+
+***
+
+If you wish to sponsor geometa, do not hesitate to [contact me](mailto:emmanuel.blondel1@gmail.com) 
+
+***
+
+**Table of contents**
+
+[**1. Overview**](#package_overview)<br/>
+[**2. Package status**](#package_status)<br/>
+[**3. Credits**](#package_credits)<br/>
+[**4. User guide**](#user_guide)<br/>
+&nbsp;&nbsp;&nbsp;[4.1 Installation](#install_guide)<br/>
+&nbsp;&nbsp;&nbsp;[4.2 Web Feature Service](#wfs)<br/>
+&nbsp;&nbsp;&nbsp;[4.3 Catalogue Servive](#csw)<br/>
+[**5. Issue reporting**](#package_issues)<br/>
+
+<a name="package_overview"/>
+
+### 1. Overview and vision
+***
+
+Until now, equivalent tools were existing for other programming languages (e.g. Java, Python) but not in R. [ows4R](https://github.com/eblondel/ows4R) intends to provide facilities to exploit OGC web-services in R.
+
+<a name="package_status"/>
+
+### 2. Development status
+***
+
+TBD
+
+<a name="package_credits"/>
+
+### 3. Credits
+***
+
+(c) 2018, Emmanuel Blondel
+
+Package distributed under MIT license.
+
+If you use ``ows4R``, i would be very grateful if you can add a citation in your published work. By citing ``ows4R``, beyond acknowledging the work, you contribute to make it more visible and guarantee its growing and sustainability. You can get the preferred citation by running ```citation("ow4R")``` in R.
+
+<a name="user_guide"/>
+
+### 4. User guide
+***
+
+<a name="install_guide"/>
+
+#### 4.1 How to install ows4R in R
+
+For now, the package can be installed from Github
+```R
+install.packages("devtools")
+```
+Once the devtools package loaded, you can use the install_github to install ``ows4R``. By default, package will be installed from ``master`` which is the current version in development (likely to be unstable). 
+
+```R
+require("devtools")
+install_github("eblondel/ows4R")
+```
+
+<a name="wfs"/>
+
+#### 4.2 R interface to Web Feature Service (WFS)
+
+TBD
+
+<a name="decoding"/>
+
+#### 4.3 R Interface to Catalogue Service (CSW)
+
+TBD
+
+<a name="package_issues"/>
+
+### 5. Issue reporting
+***
+
+Issues can be reported at https://github.com/eblondel/ows4R/issues
+
+
