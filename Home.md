@@ -19,9 +19,10 @@ If you wish to sponsor geometa, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;[4.1 Installation](#install_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.2 Web Feature Service (WFS)](#wfs)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.1 Create WFS Client](#wfs-client)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.2 GetCapabilities](#wfs-getcapabilities)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.3 GetFeature](#wfs-getfeature)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.4 DescribeFeatureType](#wfs-describefeaturetype)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.2 Get Capabilities (``GetCapabilities``)](#wfs-getcapabilities)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.3 Find a FeatureType by name](#wfs-findfeature)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.4 Get FeatureType description (DescribeFeatureType)](#wfs-describefeaturetype)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.5 Get Features (``GetFeature``)](#wfs-getfeature)<br/>
 &nbsp;&nbsp;&nbsp;[4.3 Catalogue Service (CSW)](#csw)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Create CSW Client](#csw-client)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 GetCapabilities](#csw-getcapabilities)<br/>
@@ -102,27 +103,43 @@ When create the ``WFSClient``, ``ows4R`` will run a ``GetCapabilities`` request.
 caps <- wfs$getCapabilities()
 ```
 
-<a name="wfs-getfeature"/>
+<a name="wfs-findfeature"/>
 
-#### 4.2.3 GetFeature
+#### 4.2.3. Find a FeatureType by name
 
-TBD
+``ows4R`` gives the possibliity to find a FeatureType ("layer") by specifying its name. The ``exact`` parameter indicates if the name must match exactly the user-specified featuretype name.
 
 ```R
-TBD
+ft <- caps$findFeatureTypeByName("topp:tasmania_water_bodies", exact = TRUE)
 ```
 
 <a name="wfs-describefeaturetype"/>
 
-#### 4.2.3 DescribeFeatureType
+#### 4.2.4 Get FeatureType description (``DescribeFeatureType``)
 
-TBD
+Once you get a featuretype, you may get its description (which corresponds to the result of a WFS ``DescribeFeatureType`` request)
 
 ```R
-TBD
+ft$getDescription()
 ```
 
-<a name="decoding"/>
+<a name="wfs-getfeature"/>
+
+#### 4.2.5 Get Features
+
+And finally you may want to get the actual features (geospatial data) for the given feature type (which corresponds to the the result of a WFS ``GetFeature`` request). By default, ``ows4R`` follows the OGC Simple Feature Specification. The output of the ``getFeatures()`` function will be an object of class ``sf`` (see package ``sf`` for more details).
+
+```R
+sf <- ft$getFeatures()
+```
+
+If you are more familiar with spatial objects managed with the ``sp`` package. You may want to coerce the object into "Spatial" object:
+
+```R
+sp <- as(sf, "Spatial")
+```
+
+<a name="csw"/>
 
 #### 4.3 R Interface to Catalogue Service (CSW)
 
