@@ -17,8 +17,17 @@ If you wish to sponsor geometa, do not hesitate to [contact me](mailto:emmanuel.
 [**3. Credits**](#package_credits)<br/>
 [**4. User guide**](#user_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.1 Installation](#install_guide)<br/>
-&nbsp;&nbsp;&nbsp;[4.2 Web Feature Service](#wfs)<br/>
-&nbsp;&nbsp;&nbsp;[4.3 Catalogue Servive](#csw)<br/>
+&nbsp;&nbsp;&nbsp;[4.2 Web Feature Service (WFS)](#wfs)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.1 Create WFS Client](#wfs-client)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.2 GetCapabilities](#wfs-getcapabilities)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.3 GetFeature](#wfs-getfeature)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.4 DescribeFeatureType](#wfs-describefeaturetype)<br/>
+&nbsp;&nbsp;&nbsp;[4.3 Catalogue Service (CSW)](#csw)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Create CSW Client](#csw-client)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 GetCapabilities](#csw-getcapabilities)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 GetRecordById](#csw-getrecordbyid)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 GetRecords](#csw-getrecords)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.5 Transactions (Insert, Update, Delete)](#csw-transaction)<br/>
 [**5. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
