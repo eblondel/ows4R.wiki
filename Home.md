@@ -56,7 +56,7 @@ TBD
 
 Package distributed under MIT license.
 
-If you use ``ows4R``, i would be very grateful if you can add a citation in your published work. By citing ``ows4R``, beyond acknowledging the work, you contribute to make it more visible and guarantee its growing and sustainability. You can get the preferred citation by running ```citation("ow4R")``` in R.
+If you use ``ows4R``, i would be very grateful if you can add a citation in your published work. By citing ``ows4R``, beyond acknowledging the work, you contribute to make it more visible and guarantee its growing and sustainability. You can get the preferred citation by running ```citation("ows4R")``` in R.
 
 <a name="user_guide"/>
 
