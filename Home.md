@@ -179,13 +179,18 @@ caps <- csw$getCapabilities()
 
 #### 4.3.3 Describe a record (``DescribeRecord``)
 
-TBD
+NOT YET SUPPORTED
 
 <a name="csw-getrecordbyid"/>
 
 #### 4.3.4 Get a record (``GetRecordById``)
 
-TBD
+The below example shows how to get a metadata record by ID, and bind it with [geometa](https://github.com/eblondel/geometa) classes.
+
+```R
+#supposing a metadata identified as "my-metadata-identifier"
+md <- csw$getRecordById("my-metadata-identifier", outputSchema = "http://www.isotc211.org/2005/gmd")
+```
 
 <a name="csw-getrecords"/>
 
