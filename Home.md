@@ -163,6 +163,8 @@ csw <- CSWClient$new("http://localhost:8080/csw", "2.0.2", logger = "INFO")
 You can define the level of logger: "INFO" to get ows4R logs, "DEBUG" for all internal logs (such as as Curl details).
 It is also possible to define a username and credentials in case operations would require an authentication to use the Catalogue Service.
 
+For operations that require authentication (e.g. CSW Transaction operations on GeoNetwork), you may need to specify the ``user`` and ``pwd`` parameters.
+
 <a name="csw-getcapabilities"/>
 
 #### 4.3.2 Get Capabilities (``GetCapabilities``)
@@ -195,7 +197,41 @@ TBD
 
 #### 4.3.6 Transaction - Insert,Update,Delete (``Transaction``)
 
-TBD
+If the CSW server used supports Transaction operations (Insert, Update, Delete), ``ows4R`` allows you to perform these operations. The following examples highlight the different operations available:
+
+**Insert**
+
+```R
+mdfile <- system.file("extdata/data", "metadata.xml", package = "ows4R")
+md <- geometa::ISOMetadata$new(xml = XML::xmlParse(mdfile))
+insert <- csw$insertRecord(record = md)
+insert$getResult() #TRUE if inserted, FALSE otherwise
+```
+
+**Update (Full)**
+
+```R
+md$identificationInfo[[1]]$citation$setTitle("a new title")
+update <- csw$updateRecord(record = md)
+update$getResult() #TRUE if updated, FALSE otherwise
+```
+
+**Update (Partial)**
+
+```R
+recordProperty <- CSWRecordProperty$new("apiso:Title", "NEW_TITLE")
+filter = OGCFilter$new(PropertyIsEqualTo$new("apiso:Identifier", md$fileIdentifier))
+constraint <- CSWConstraint$new(filter)
+update <- csw$updateRecord(recordProperty = recordProperty, constraint = constraint)
+update$getResult() #TRUE if updated, FALSE otherwise
+```
+
+**Delete**
+
+```R
+delete <- csw$deleteRecordById(md$fileIdentifier)
+delete$getResult() #TRUE if deleted, FALSE otherwise
+```
 
 <a name="package_issues"/>
 
