@@ -30,6 +30,10 @@ If you wish to sponsor geometa, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 Describe a Record (``DescribeRecord``)](#csw-describerecord)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Get a Record (``GetRecordById``)](#csw-getrecordbyid)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.5 Get Records (``GetRecords``)](#csw-getrecords)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├ [Basic query](#csw-getrecords-basic)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├ [Query with ``maxRecords`` parameter](#csw-getrecords-maxrecords)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├ [Query with CQL filters](#csw-getrecords-cqlfilters)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ [Query with OGC filters](#csw-getrecords-ogcfilters)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.6 Transactions (Insert, Update, Delete) (``Transaction``)](#csw-transaction)<br/>
 [**5. Issue reporting**](#package_issues)<br/>
 
@@ -196,7 +200,102 @@ md <- csw$getRecordById("my-metadata-identifier", outputSchema = "http://www.iso
 
 #### 4.3.5 Get records (``GetRecords``)
 
-TBD
+This section gives several examples how to get records with the ``ows4R`` CSW client.
+
+<a name="csw-getrecords-basic"/>
+
+##### Basic query
+
+A basic ``GetRecords`` request can be done with the following code:
+```R
+records <- csw$getRecords()
+```
+By default, this request will return the 5 first metadata records. These records are returned in the [Dublin Core](http://dublincore.org/) metadata format, handled as ``list`` in R.
+
+<a name="csw-getrecords-maxrecords"/>
+
+##### Query with ``maxRecords`` parameter
+
+To change the maximum number of records to be returned, use the ``maxRecords`` parameter
+```R
+records <- csw$getRecords(maxRecords = 20L)
+```
+<a name="csw-getrecords-cqlfilters"/>
+
+##### Query with CQL filters
+
+To query records based on a filter, we introduce 2 notions inherited from the CSW specification: a ``query`` handled in ``ows4R`` that will accept as parameter a ``constraint`` (corresponding to a given filter).
+
+**Query with CQL Filter on metadata title**
+
+The example below shows you:
+* how to create a ``CSWConstraint`` specifying a CQL text filter on metadata title. Here the properties refer to the [Dublin Core](http://dublincore.org/) metadata format, hence the notation ``dc:title``.
+* how to set a ``CSWQuery`` based on this constraint/filter
+* how to get get metadata records based on the query
+
+```R
+cons <- CSWConstraint$new(cqlText = "dc:title like '%ips%'")
+query <- CSWQuery$new(constraint = cons)
+records <- csw$getRecords(query = query)
+```
+
+**Query with CQL Filter on metadata title and abstract**
+
+Another example of ``GetRecords`` query with a CQL filter based on two properties (title, abstract):
+
+```R
+cons <- CSWConstraint$new(cqlText = "dc:title like '%ips%' and dct:abstract like '%pharetra%'")
+query <- CSWQuery$new(constraint = cons)
+records <- csw$getRecords(query = query)
+```
+
+**Query with CQL Filter on metadata identifier**
+
+We may also try to perform a ``GetRecords``` based on a metadata identifier. In case there is an existing metadata record with such identifier, we expect to get a list of length 1.
+
+```R
+cons <- CSWConstraint$new(cqlText = "dc:identifier = 'my-metadata-identifier'")
+query <- CSWQuery$new(constraint = cons)
+records <- csw$getRecords(query = query)
+```
+
+<a name="csw-getrecords-ogcfilters"/>
+
+##### Query with OGC filters
+
+Instead of using a CQL text filter, ``ows4R`` allows to specify an OGC Filter as basis to build the ``CSWConstraint``. OGC Filters can be created with the class/function ``OGCFilter`` specifying an expression, among the following:
+* Simple OGC expressions
+    * ``PropertyIsEqualTo`` / ``PropertyIsNotEqualTo``
+    * ``PropertyIsLessThan`` / ``PropertyIsGreaterThan``
+    * ``PropertyIsLessThanOrEqualTo`` / ``PropertyIsGreaterThanOrEqualTo``
+    * ``PropertyIsLike``
+    * ``PropertyIsNull``
+    * ``PropertyIsBetween``
+    * ``BBOX``
+* Combinations of OGC expressions
+    * ``And``
+    * ``Or``
+    * ``Not``
+
+**Query with OGC filter - ``PropertyIsLike``**
+
+The below example constructs a constraint with an ``OGCFilter`` made of a ``PropertyIsLike`` predicate on CSW ``AnyText``. The result will be a list of records for which _any text is like '%Physio%' (all records for which the string 'Physio' is included):
+
+```R
+filter <- OGCFilter$new( PropertyIsLike$new("csw:AnyText", "%Physio%"))
+cons <- CSWConstraint$new(filter = filter)
+query <- CSWQuery$new(constraint = cons)
+records <- csw2$getRecords(query = query)
+```
+
+**Query with OGC filter - ``PropertyIsEqualTo``**
+
+```R
+filter <- OGCFilter$new( PropertyIsEqualTo$new("csw:AnyText", "species"))
+cons <- CSWConstraint$new(filter = filter)
+query <- CSWQuery$new(constraint = cons)
+records <- csw$getRecords(query = query)
+```
 
 <a name="csw-transaction"/>
 
