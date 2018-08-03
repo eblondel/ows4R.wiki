@@ -1,7 +1,7 @@
 # ows4R - R Interface to OGC Web-services
 
 ``ows4R`` intends to provide an interface in R for using OGC web-services, and associated standards. The services being covered with ``ows4R`` are:
-* ``WFS`` (Web Feature Service) - versions ``1.0.0``,``1.1.1``, ``2.0.0`` (WFS-T not covered for the time being)
+* ``WFS`` (Web Feature Service) - versions ``1.0.0``,``1.1.1``, ``2.0.0`` (WFS-T not covered for now)
 * ``CSW`` (Catalogue Service for the Web) - version ``2.0.2`` (with Transactionnal mode)
 
 ***
