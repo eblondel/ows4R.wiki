@@ -6,7 +6,7 @@
 
 ***
 
-If you wish to sponsor geometa, do not hesitate to [contact me](mailto:emmanuel.blondel1@gmail.com) 
+If you wish to sponsor ows4R, do not hesitate to [contact me](mailto:emmanuel.blondel1@gmail.com) 
 
 ***
 
