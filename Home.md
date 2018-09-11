@@ -17,24 +17,25 @@ If you wish to sponsor ows4R, do not hesitate to [contact me](mailto:emmanuel.bl
 [**3. Credits**](#package_credits)<br/>
 [**4. User guide**](#user_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.1 Installation](#install_guide)<br/>
-&nbsp;&nbsp;&nbsp;[4.2 Web Feature Service (WFS)](#wfs)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.1 Create WFS Client](#wfs-client)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.2 Get Capabilities (``GetCapabilities``)](#wfs-getcapabilities)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.3 Find a FeatureType by name](#wfs-findfeature)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.4 Get FeatureType description (``DescribeFeatureType``)](#wfs-describefeaturetype)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.5 Get Features (``GetFeature``)](#wfs-getfeature)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.6 Transactions (Insert, Update, Delete) (``Transaction``)](#wfs-transaction)<br/>
-&nbsp;&nbsp;&nbsp;[4.3 Catalogue Service (CSW)](#csw)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Create CSW Client](#csw-client)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 Get Capabilities (``GetCapabilities``)](#csw-getcapabilities)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 Describe a Record (``DescribeRecord``)](#csw-describerecord)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Get a Record (``GetRecordById``)](#csw-getrecordbyid)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.5 Get Records (``GetRecords``)](#csw-getrecords)<br/>
+&nbsp;&nbsp;&nbsp;[4.2 Catalogue Service (CSW)](#csw)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.1 Create CSW Client](#csw-client)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.2 Get Capabilities (``GetCapabilities``)](#csw-getcapabilities)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.3 Describe a Record (``DescribeRecord``)](#csw-describerecord)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.4 Get a Record (``GetRecordById``)](#csw-getrecordbyid)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.5 Get Records (``GetRecords``)](#csw-getrecords)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├ [Basic query](#csw-getrecords-basic)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├ [Query with ``maxRecords`` parameter](#csw-getrecords-maxrecords)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├ [Query with CQL filters](#csw-getrecords-cqlfilters)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ [Query with OGC filters](#csw-getrecords-ogcfilters)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.6 Transactions (Insert, Update, Delete) (``Transaction``)](#csw-transaction)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.6 Transactions (Insert, Update, Delete) (``Transaction``)](#csw-transaction)<br/>
+&nbsp;&nbsp;&nbsp;[4.3 Web Feature Service (WFS)](#wfs)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Create WFS Client](#wfs-client)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 Get Capabilities (``GetCapabilities``)](#wfs-getcapabilities)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.3 Find a FeatureType by name](#wfs-findfeature)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.4 Get FeatureType description (``DescribeFeatureType``)](#wfs-describefeaturetype)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.5 Get Features (``GetFeature``)](#wfs-getfeature)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.6 Transactions (Insert, Update, Delete) (``Transaction``)](#wfs-transaction)<br/>
+&nbsp;&nbsp;&nbsp;[4.4 Web Coverage Service (WCS)](#wcs)<br/>
 [**5. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
@@ -82,82 +83,13 @@ require("devtools")
 install_github("eblondel/ows4R")
 ```
 
-<a name="wfs"/>
-
-#### 4.2 R interface to Web Feature Service (WFS)
-
-<a name="wfs-client"/>
-
-#### 4.2.1 Create WFS Client
-
-In order to operate on a Web Feature Service, you need to create an interface in R to this WFS. This is done with the class ``WFSClient``, as follows:
-
-```R
-wfs <- WFSClient$new("http://localhost:8080/geoserver/wfs", "2.0.0", logger = "INFO")
-```
-
-You can define the level of logger: "INFO" to get ows4R logs, "DEBUG" for all internal logs (such as as Curl details).
-It is also possible to define a username and credentials in case operations would require an authentication to use the Web Feature Service.
-
-<a name="wfs-getcapabilities"/>
-
-#### 4.2.2 Get Capabilities (``GetCapabilities``)
-
-When create the ``WFSClient``, ``ows4R`` will run a ``GetCapabilities`` request. To access the WFS Capabilities and its sections, you can use the following code:
-
-```R
-caps <- wfs$getCapabilities()
-```
-
-<a name="wfs-findfeature"/>
-
-#### 4.2.3. Find a FeatureType by name
-
-``ows4R`` gives the possibliity to find a FeatureType ("layer") by specifying its name. The ``exact`` parameter indicates if the name must match exactly the user-specified featuretype name.
-
-```R
-ft <- caps$findFeatureTypeByName("topp:tasmania_water_bodies", exact = TRUE)
-```
-
-<a name="wfs-describefeaturetype"/>
-
-#### 4.2.4 Get FeatureType description (``DescribeFeatureType``)
-
-Once you get a featuretype, you may get its description (which corresponds to the result of a WFS ``DescribeFeatureType`` request)
-
-```R
-ft$getDescription()
-```
-
-<a name="wfs-getfeature"/>
-
-#### 4.2.5 Get Features(``GetFeature``)
-
-And finally you may want to get the actual features (geospatial data) for the given feature type (which corresponds to the the result of a WFS ``GetFeature`` request). By default, ``ows4R`` follows the OGC Simple Feature Specification. The output of the ``getFeatures()`` function will be an object of class ``sf`` (see package ``sf`` for more details).
-
-```R
-sf <- ft$getFeatures()
-```
-
-If you are more familiar with spatial objects managed with the ``sp`` package. You may want to coerce the object into "Spatial" object:
-
-```R
-sp <- as(sf, "Spatial")
-```
-
-<a name="wfs-transaction"/>
-
-#### 4.2.6 Transactions (Insert,Update,Delete) (``Transaction``)
-
-NOT YET SUPPORTED!
-
 <a name="csw"/>
 
-#### 4.3 R Interface to Catalogue Service (CSW)
+#### 4.2 R Interface to Catalogue Service (CSW)
 
 <a name="csw-client"/>
 
-#### 4.3.1 Create CSW Client
+#### 4.2.1 Create CSW Client
 
 In order to operate on a Catalogue Service, you need to create an interface in R to this WFS. This is done with the class ``CSWClient``, as follows:
 
@@ -171,7 +103,7 @@ For operations that require authentication (e.g. CSW Transaction operations on G
 
 <a name="csw-getcapabilities"/>
 
-#### 4.3.2 Get Capabilities (``GetCapabilities``)
+#### 4.2.2 Get Capabilities (``GetCapabilities``)
 
 When create the ``CSWClient``, ``ows4R`` will run a ``GetCapabilities`` request. To access the CSW Capabilities and its sections, you can use the following code:
 
@@ -181,13 +113,13 @@ caps <- csw$getCapabilities()
 
 <a name="csw-describerecord"/>
 
-#### 4.3.3 Describe a record (``DescribeRecord``)
+#### 4.2.3 Describe a record (``DescribeRecord``)
 
 NOT YET SUPPORTED
 
 <a name="csw-getrecordbyid"/>
 
-#### 4.3.4 Get a record (``GetRecordById``)
+#### 4.2.4 Get a record (``GetRecordById``)
 
 The below example shows how to get a metadata record by ID, and bind it with [geometa](https://github.com/eblondel/geometa) classes.
 
@@ -198,7 +130,7 @@ md <- csw$getRecordById("my-metadata-identifier", outputSchema = "http://www.iso
 
 <a name="csw-getrecords"/>
 
-#### 4.3.5 Get records (``GetRecords``)
+#### 4.2.5 Get records (``GetRecords``)
 
 This section gives several examples how to get records with the ``ows4R`` CSW client.
 
@@ -299,7 +231,7 @@ records <- csw$getRecords(query = query)
 
 <a name="csw-transaction"/>
 
-#### 4.3.6 Transaction - Insert,Update,Delete (``Transaction``)
+#### 4.2.6 Transaction - Insert,Update,Delete (``Transaction``)
 
 If the CSW server used supports Transaction operations (Insert, Update, Delete), ``ows4R`` allows you to perform these operations. The following examples highlight the different operations available:
 
@@ -336,6 +268,81 @@ update$getResult() #TRUE if updated, FALSE otherwise
 delete <- csw$deleteRecordById(md$fileIdentifier)
 delete$getResult() #TRUE if deleted, FALSE otherwise
 ```
+
+<a name="wfs"/>
+
+#### 4.3 R interface to Web Feature Service (WFS)
+
+<a name="wfs-client"/>
+
+#### 4.3.1 Create WFS Client
+
+In order to operate on a Web Feature Service, you need to create an interface in R to this WFS. This is done with the class ``WFSClient``, as follows:
+
+```R
+wfs <- WFSClient$new("http://localhost:8080/geoserver/wfs", "2.0.0", logger = "INFO")
+```
+
+You can define the level of logger: "INFO" to get ows4R logs, "DEBUG" for all internal logs (such as as Curl details).
+It is also possible to define a username and credentials in case operations would require an authentication to use the Web Feature Service.
+
+<a name="wfs-getcapabilities"/>
+
+#### 4.3.2 Get Capabilities (``GetCapabilities``)
+
+When create the ``WFSClient``, ``ows4R`` will run a ``GetCapabilities`` request. To access the WFS Capabilities and its sections, you can use the following code:
+
+```R
+caps <- wfs$getCapabilities()
+```
+
+<a name="wfs-findfeature"/>
+
+#### 4.3.3. Find a FeatureType by name
+
+``ows4R`` gives the possibliity to find a FeatureType ("layer") by specifying its name. The ``exact`` parameter indicates if the name must match exactly the user-specified featuretype name.
+
+```R
+ft <- caps$findFeatureTypeByName("topp:tasmania_water_bodies", exact = TRUE)
+```
+
+<a name="wfs-describefeaturetype"/>
+
+#### 4.3.4 Get FeatureType description (``DescribeFeatureType``)
+
+Once you get a featuretype, you may get its description (which corresponds to the result of a WFS ``DescribeFeatureType`` request)
+
+```R
+ft$getDescription()
+```
+
+<a name="wfs-getfeature"/>
+
+#### 4.3.5 Get Features(``GetFeature``)
+
+And finally you may want to get the actual features (geospatial data) for the given feature type (which corresponds to the the result of a WFS ``GetFeature`` request). By default, ``ows4R`` follows the OGC Simple Feature Specification. The output of the ``getFeatures()`` function will be an object of class ``sf`` (see package ``sf`` for more details).
+
+```R
+sf <- ft$getFeatures()
+```
+
+If you are more familiar with spatial objects managed with the ``sp`` package. You may want to coerce the object into "Spatial" object:
+
+```R
+sp <- as(sf, "Spatial")
+```
+
+<a name="wfs-transaction"/>
+
+#### 4.3.6 Transactions (Insert,Update,Delete) (``Transaction``)
+
+NOT YET SUPPORTED!
+
+<a name="wcs"/>
+
+#### 4.3 R interface to Web Coverage Service (WCS)
+
+`The Web Coverage Service R interface is under prototyping. If you require such interface for your needs, please consider sponsoring the project.`
 
 <a name="package_issues"/>
 
