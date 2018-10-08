@@ -15,7 +15,8 @@ The changes are accessible:
 * [#12](https://github.com/eblondel/ows4R/issues/12) Issue with maxRecords parameter scope in getRecords
 
 **Enhancements**
-_No enhancements at now_
+
+* [#16](https://github.com/eblondel/ows4R/issues/16) Add function to reload client capabilities
 
 **New Features**
 _No new features at now_
