@@ -18,7 +18,7 @@ The changes are accessible:
 **Enhancements**
 
 * [#16](https://github.com/eblondel/ows4R/issues/16) Add function to reload client capabilities
-* [#20](https://github.com/eblondel/ows4R/issues/20) WFS FeatureTypeElement feature type both xs/xsd types & elements restrictions (support to [#17](https://github.com/eblondel/ows4R/issues/17))
+* [#20](https://github.com/eblondel/ows4R/issues/20) WFS FeatureTypeElement support xs/xsd types & elements restrictions (support to [#17](https://github.com/eblondel/ows4R/issues/17))
 
 **New Features**
 
