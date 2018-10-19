@@ -11,16 +11,17 @@ The changes are accessible:
 
 **Corrections**
 
-* [#19](https://github.com/eblondel/ows4R/issues/19) mapping FeatureType datatypes fails with case sensitive datatypes
-* [#13](https://github.com/eblondel/ows4R/issues/13) Bad XML encoding of OGC BBOX Expression
 * [#12](https://github.com/eblondel/ows4R/issues/12) Issue with maxRecords parameter scope in getRecords
-
+* [#13](https://github.com/eblondel/ows4R/issues/13) Bad XML encoding of OGC BBOX Expression
+* [#19](https://github.com/eblondel/ows4R/issues/19) mapping FeatureType datatypes fails with case sensitive datatypes (support to [#17](https://github.com/eblondel/ows4R/issues/17))
 
 **Enhancements**
 
 * [#16](https://github.com/eblondel/ows4R/issues/16) Add function to reload client capabilities
+* [#20](https://github.com/eblondel/ows4R/issues/20) WFS FeatureTypeElement feature type both xs/xsd types & elements restrictions (support to [#17](https://github.com/eblondel/ows4R/issues/17))
 
 **New Features**
+
 _No new features at now_
 
 ## **_0.1-0_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=ows4R)
