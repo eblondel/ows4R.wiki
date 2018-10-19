@@ -43,14 +43,16 @@ If you wish to sponsor ows4R, do not hesitate to [contact me](mailto:emmanuel.bl
 ### 1. Overview and vision
 ***
 
-Until now, equivalent tools were existing for other programming languages (e.g. Java, Python) but not in R. [ows4R](https://github.com/eblondel/ows4R) intends to provide facilities to exploit OGC web-services in R.
+Until now, equivalent tools were existing for other programming languages (e.g. Java, Python) but not in R. [ows4R](https://github.com/eblondel/ows4R) intends to provide facilities to exploit OGC web-services in R. In principle, whatever standard (service or associated format) approved by OGC and referenced on the official OGC [website](http://www.opengeospatial.org/standards) is a potential candidate for integration into ''ows4R''. Focus will be given to standards for which no implementation is available in the R spatial community in other package.
 
 <a name="package_status"/>
 
 ### 2. Development status
 ***
 
-For the time being, ``ows4R`` 1st version is under development, and a submission to CRAN is expected in the coming months, which will focus on Web Feature Service (WFS) and Catalogue Service (CSW).
+``ows4R`` is under active development, and is a new project born in 2018. A first version has been released to CRAN which will focus on:
+* Web Feature Service (WFS), the OGC standard service for **vector data handling**, and
+* the Catalogue Service (CSW), the OGC standard service for **metadata management**
 
 <a name="package_credits"/>
 
@@ -61,7 +63,10 @@ For the time being, ``ows4R`` 1st version is under development, and a submission
 
 Package distributed under MIT license.
 
-If you use ``ows4R``, i would be very grateful if you can add a citation in your published work. By citing ``ows4R``, beyond acknowledging the work, you contribute to make it more visible and guarantee its growing and sustainability. You can get the preferred citation by running ```citation("ows4R")``` in R.
+If you use ``ows4R``, i would be very grateful if you can add a citation in your published work. By citing ``ows4R``, beyond acknowledging the work, you contribute to make it more visible and contribute to its growing and sustainability.
+
+You can get the preferred citation by using the ``ows4R`` Document Object Identifier (DOI): [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.1345111.svg)](https://doi.org/10.5281/zenodo.1345111)
+
 
 <a name="user_guide"/>
 
@@ -72,7 +77,13 @@ If you use ``ows4R``, i would be very grateful if you can add a citation in your
 
 #### 4.1 How to install ows4R in R
 
-For now, the package can be installed from Github
+The package is available on CRAN, and be installed with:
+
+```R
+install.packages("ows4R")
+```
+
+The development version can be installed from GitHub
 ```R
 install.packages("devtools")
 ```
@@ -86,6 +97,8 @@ install_github("eblondel/ows4R")
 <a name="csw"/>
 
 #### 4.2 R Interface to Catalogue Service (CSW)
+
+An overview of the Catalogue Service (CSW) can be found on the official OGC webpage: http://www.opengeospatial.org/standards/cat
 
 <a name="csw-client"/>
 
@@ -273,6 +286,8 @@ delete$getResult() #TRUE if deleted, FALSE otherwise
 
 #### 4.3 R interface to Web Feature Service (WFS)
 
+The Web Feature Service (WFS) is official OGC standard service for handling geospatial vector data. Documentation on WFS can be found on the official OGC webpage: http://www.opengeospatial.org/standards/wfs
+
 <a name="wfs-client"/>
 
 #### 4.3.1 Create WFS Client
@@ -342,7 +357,7 @@ NOT YET SUPPORTED!
 
 #### 4.3 R interface to Web Coverage Service (WCS)
 
-`The Web Coverage Service R interface is under prototyping. If you require such interface for your needs, please consider sponsoring the project.`
+The Web Coverage Service R interface is under prototyping. If you require such interface for your needs, please consider sponsoring the project.
 
 <a name="package_issues"/>
 
