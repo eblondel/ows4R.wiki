@@ -1,8 +1,13 @@
 # ows4R - R Interface to OGC Web-services
 
-``ows4R`` intends to provide an interface in R for using OGC web-services, and associated standards. The services being covered with ``ows4R`` are:
-* ``WFS`` (Web Feature Service) - versions ``1.0.0``,``1.1.1``, ``2.0.0`` (WFS-T not covered for now)
-* ``CSW`` (Catalogue Service for the Web) - version ``2.0.2`` (with Transactionnal mode)
+``ows4R`` intends to provide an interface in R for using OGC web-services, and associated standards. These standards are designed to provide a common way to access and manage geographic data on the web. 
+
+At now The services covered with ``ows4R`` are:
+* ``WFS`` (Web Feature Service) - versions ``1.0.0``,``1.1.1``, ``2.0.0`` for accessing **vector data**. The ``Transaction`` mode of ``WFS`` (to perform Insertions, Updates or Deletions) is not yet enabled in ``ows4R``
+* ``CSW`` (Catalogue Service for the Web) - version ``2.0.2`` (with ``Transaction`` mode) for managing **geographic metadata**
+
+The associated standard formats include:
+* the ``Filter Encoding`` (except version 2.0) allows to define filters for query geographic information
 
 ***
 
