@@ -287,6 +287,8 @@ delete <- csw$deleteRecordById(md$fileIdentifier)
 delete$getResult() #TRUE if deleted, FALSE otherwise
 ```
 
+The methods ``insertRecord`` and ``updateRecord`` also support options to deal with [geometa](https://github.com/eblondel/geometa) ``ISOMetadata`` objects. The option ``geometa_validate`` is set by default to ``TRUE`` and operates a validation vs. ISO/TC 19139 schemas. The option ``geometa_inspire`` can be enabled to test the metadata with INSPIRE. Records inserted/updated through CSW-T will then include a footer of XML comments containing the validation details. See the [geometa documentation](https://github.com/eblondel/geometa/wiki#423-validate-iso-19139-xml-metadata-documents)
+
 <a name="wfs"/>
 
 #### 4.3 R interface to Web Feature Service (WFS)
