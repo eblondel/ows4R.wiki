@@ -43,7 +43,7 @@ _No enhancements_
 
 * [#16](https://github.com/eblondel/ows4R/issues/16) add function to reload client capabilities
 
-## **_0.1-1_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=ows4R)
+## **_0.1-1_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-archived-brown.svg)](https://cran.r-project.org/src/contrib/Archive/ows4R/ows4R_0.1-1.tar.gz)
 
 **Corrections**
 
@@ -63,9 +63,10 @@ _No enhancements_
 
 _No new features at now_
 
-## **_0.1-0_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=ows4R)
+## **_0.1-0_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-archived-brown.svg)](https://cran.r-project.org/src/contrib/Archive/ows4R/ows4R_0.1-0.tar.gz)
 
 **New features**
+  
 * [#8](https://github.com/eblondel/ows4R/issues/8) Allow authentication on OWS Requests
 * [#7](https://github.com/eblondel/ows4R/issues/7) Prepare 1st release on CRAN
 * [#6](https://github.com/eblondel/ows4R/issues/6) Set up travis-ci build for integration tests / quality assurance
