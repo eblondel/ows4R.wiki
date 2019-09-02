@@ -4,10 +4,46 @@ The changes are accessible:
 * by package version: Versions of ows4R follow the following format: **<major_version>.<minor_version>-<revision_number>** For example: 0.1-1 is the 1st revision of ``0.1``. For each package version, a tag will indicate if the package has been submitted on CRAN or not.
 * by type of issues: **Corrections**, **Enhancements**, **New features**
 
+# **[ows4R 0.2](https://github.com/eblondel/ows4R/issues?milestone=2)**
 
-# **[ows4R 0.1](https://github.com/eblondel/ows4R/issues?milestone=1)** - ONGOING
+## **_0.2-0_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-unavailable-red.svg)](https://cran.r-project.org/package=ows4R)
 
-## **_0.1-1_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-unavailable-orange.svg)](https://cran.r-project.org/package=ows4R)
+**Corrections**
+
+* [#14](https://github.com/eblondel/ows4R/issues/14) debug parameter shouldn't be passed to WFS requests
+
+**Enhancements**
+
+_No enhancements_
+
+**New Features**
+
+* [#16](https://github.com/eblondel/ows4R/issues/26) Add support for Bearer (token) authentication
+* [#28](https://github.com/eblondel/ows4R/issues/28) Support geometa record validate/inspire options in CSW-T
+
+
+# **[ows4R 0.1](https://github.com/eblondel/ows4R/issues?milestone=1)**
+
+## **_0.1-2_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=ows4R)
+
+**Corrections**
+
+* [#12](https://github.com/eblondel/ows4R/issues/12) Issue with maxRecords parameter scope in getRecords 
+* [#13](https://github.com/eblondel/ows4R/issues/13) Bad XML encoding of OGC BBOX Expression
+* [#19](https://github.com/eblondel/ows4R/issues/19) mapping FeatureType datatypes fails with case sensitive datatypes
+
+**Enhancements**
+
+* [#18](https://github.com/eblondel/ows4R/issues/18) Issue with missing EPSG:404000 code not found in init file
+* [#20](https://github.com/eblondel/ows4R/issues/20) WFS FeatureTypeElement support xs/xsd types & elements restrictions
+* [#24](https://github.com/eblondel/ows4R/issues/24) improve getFeatureTypes
+* [#21](https://github.com/eblondel/ows4R/issues/21) Test insertion / update of multi-lingual metadata records
+
+**New Features**
+
+* [#16](https://github.com/eblondel/ows4R/issues/16) add function to reload client capabilities
+
+## **_0.1-1_** | [![CRAN_Status_Badge](https://img.shields.io/badge/CRAN-published-blue.svg)](https://cran.r-project.org/package=ows4R)
 
 **Corrections**
 
