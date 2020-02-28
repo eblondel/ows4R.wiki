@@ -322,10 +322,10 @@ caps <- wfs$getCapabilities()
 
 #### 4.3.3. Find a FeatureType by name
 
-``ows4R`` gives the possibliity to find a FeatureType ("layer") by specifying its name. The ``exact`` parameter indicates if the name must match exactly the user-specified featuretype name.
+``ows4R`` gives the possibliity to find a FeatureType ("layer") by specifying its name.
 
 ```R
-ft <- caps$findFeatureTypeByName("topp:tasmania_water_bodies", exact = TRUE)
+ft <- caps$findFeatureTypeByName("topp:tasmania_water_bodies")
 ```
 
 <a name="wfs-describefeaturetype"/>
