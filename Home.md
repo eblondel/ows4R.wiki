@@ -332,10 +332,10 @@ ft <- caps$findFeatureTypeByName("topp:tasmania_water_bodies")
 
 #### 4.3.4 Get FeatureType description (``DescribeFeatureType``)
 
-Once you get a featuretype, you may get its description (which corresponds to the result of a WFS ``DescribeFeatureType`` request)
+Once you get a featuretype, you may get its description (which corresponds to the result of a WFS ``DescribeFeatureType`` request). The ``pretty`` argument allows to return as _data.frame_ output for human reading.
 
 ```R
-ft$getDescription()
+desc <- ft$getDescription(pretty = TRUE)
 ```
 
 <a name="wfs-getfeature"/>
