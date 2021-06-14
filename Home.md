@@ -275,7 +275,7 @@ update$getResult() #TRUE if updated, FALSE otherwise
 ```R
 recordProperty <- CSWRecordProperty$new("apiso:Title", "NEW_TITLE")
 filter = OGCFilter$new(PropertyIsEqualTo$new("apiso:Identifier", md$fileIdentifier))
-constraint <- CSWConstraint$new(filter)
+constraint <- CSWConstraint$new(filter = filter)
 update <- csw$updateRecord(recordProperty = recordProperty, constraint = constraint)
 update$getResult() #TRUE if updated, FALSE otherwise
 ```
